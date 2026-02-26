@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methods — AgriTox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/methods.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Agri<span>Tox</span></a>
+  <div class="nav-links">
+    <a href="explore.html">Explore Chemicals</a>
+    <a href="findings.html">Key Findings</a>
+    <a href="methods.html" class="active">How It Works</a>
+    <a href="https://github.com" target="_blank">GitHub ↗</a>
+  </div>
+</nav>
+
+<main class="methods-page">
+  
+  <header class="page-header">
+    <h1>How It Works</h1>
+    <p>A molecular docking pipeline for predicting contaminant-receptor interactions</p>
+  </header>
+
+  <!-- Pipeline Overview -->
+  <section class="pipeline-section">
+    <h2>Pipeline Architecture</h2>
+    <div class="pipeline-diagram">
+      <div class="pipeline-step">
+        <div class="step-icon">📥</div>
+        <div class="step-content">
+          <h3>1. Data Ingestion</h3>
+          <p>Compounds registered with SMILES, enriched via PubChem API</p>
+          <code>agritox register compound "bisphenol_A" --smiles "CC(C)(c1ccc(O)cc1)c2ccc(O)cc2"</code>
+        </div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-icon">⚗️</div>
+        <div class="step-content">
+          <h3>2. Ligand Preparation</h3>
+          <p>Tautomers, stereoisomers, protonation at pH 7.4</p>
+          <code>agritox prepare ligand bisphenol_A --ph 7.4 --enumerate-tautomers</code>
+        </div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-icon">🧬</div>
+        <div class="step-content">
+          <h3>3. Target Setup</h3>
+          <p>PDB fetch, binding site detection, grid box configuration</p>
+          <code>agritox prepare target 1ERE --detect-binding-site</code>
+        </div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-icon">🎯</div>
+        <div class="step-content">
+          <h3>4. Docking</h3>
+          <p>AutoDock Vina with consensus scoring (3 runs)</p>
+          <code>agritox dock bisphenol_A human_estrogen_receptor --runs 3</code>
+        </div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-icon">📊</div>
+        <div class="step-content">
+          <h3>5. Analysis</h3>
+          <p>Interaction fingerprints, ADMET, ranking</p>
+          <code>agritox analyze --generate-report</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Section -->
+  <section class="tools-section">
+    <h2>Technology Stack</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <h3>RDKit</h3>
+        <p>Cheminformatics toolkit for molecule handling, tautomer enumeration, and property calculation</p>
+        <span class="tool-use">Ligand preparation, ADMET</span>
+      </div>
+      <div class="tool-card">
+        <h3>AutoDock Vina</h3>
+        <p>Molecular docking engine using gradient-based optimization with empirical scoring</p>
+        <span class="tool-use">Docking, scoring</span>
+      </div>
+      <div class="tool-card">
+        <h3>Open Babel</h3>
+        <p>File format conversion between SMILES, SDF, PDB, and PDBQT</p>
+        <span class="tool-use">Format conversion</span>
+      </div>
+      <div class="tool-card">
+        <h3>PubChem API</h3>
+        <p>Chemical database enrichment for molecular properties and identifiers</p>
+        <span class="tool-use">Data enrichment</span>
+      </div>
+      <div class="tool-card">
+        <h3>SQLite</h3>
+        <p>Lightweight database for compound registry and experiment tracking</p>
+        <span class="tool-use">Data management</span>
+      </div>
+      <div class="tool-card">
+        <h3>Python/Click</h3>
+        <p>CLI framework for reproducible, scriptable workflows</p>
+        <span class="tool-use">Pipeline orchestration</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Validation Section -->
+  <section class="validation-section" id="validation">
+    <h2>Validation Strategy</h2>
+    
+    <div class="validation-approach">
+      <div class="validation-card">
+        <h3>Reference Compound Validation</h3>
+        <p>Native ligands and clinical drugs establish expected score ranges for each target.</p>
+        <table class="validation-table">
+          <thead>
+            <tr>
+              <th>Target</th>
+              <th>Reference</th>
+              <th>Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ERα</td>
+              <td>Estradiol (native ligand)</td>
+              <td>−10.88</td>
+              <td class="status pass">✓ Strongest binder</td>
+            </tr>
+            <tr>
+              <td>AR</td>
+              <td>DES* (known binder)</td>
+              <td>−8.91</td>
+              <td class="status pass">✓ Proxy reference</td>
+            </tr>
+            <tr>
+              <td>Aromatase</td>
+              <td>Letrozole (clinical inhibitor)</td>
+              <td>−8.15</td>
+              <td class="status warn">⚠ See limitations</td>
+            </tr>
+            <tr>
+              <td>CYP1A2</td>
+              <td>α-Naphthoflavone (co-crystal)</td>
+              <td>−12.71</td>
+              <td class="status pass">✓ Strongest binder</td>
+            </tr>
+            <tr>
+              <td>AChE</td>
+              <td>Donepezil (clinical drug)</td>
+              <td>−11.11</td>
+              <td class="status pass">✓ Strongest binder</td>
+            </tr>
+            <tr>
+              <td>TRβ</td>
+              <td>T3 (native hormone)</td>
+              <td>−7.05</td>
+              <td class="status warn">⚠ Iodine limitation</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">*Testosterone preparation failed; DES used as AR proxy (Kuiper et al., 1998)</p>
+      </div>
+
+      <div class="validation-card">
+        <h3>Literature Comparison</h3>
+        <p>Key findings cross-referenced with experimental binding data.</p>
+        <div class="lit-refs">
+          <div class="lit-ref">
+            <span class="lit-finding">BPA → ERα: −8.44</span>
+            <span class="lit-data">Literature IC50: 1-10 μM (Matsushima 2010)</span>
+            <span class="lit-status pass">Consistent</span>
+          </div>
+          <div class="lit-ref">
+            <span class="lit-finding">Zearalenone → ERα: −9.06</span>
+            <span class="lit-data">Literature RBA: 7-20% of E2 (Kuiper 1998)</span>
+            <span class="lit-status pass">Consistent</span>
+          </div>
+          <div class="lit-ref">
+            <span class="lit-finding">PFOA → TRβ: −8.97</span>
+            <span class="lit-data">Epidemiological association (Melzer 2010)</span>
+            <span class="lit-status pass">Supports</span>
+          </div>
+          <div class="lit-ref">
+            <span class="lit-finding">Zearalenone → AR: −5.10</span>
+            <span class="lit-data">Weak AR antagonist in μM range (Frizzell 2011)</span>
+            <span class="lit-status pass">Consistent</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limitations Section -->
+  <section class="limitations-section" id="limitations">
+    <h2>Limitations & Caveats</h2>
+    
+    <div class="limitations-grid">
+      <div class="limitation-card">
+        <h3>⚠️ Scoring Function Accuracy</h3>
+        <p>AutoDock Vina scores correlate with experimental binding at R² ≈ 0.5. This means:</p>
+        <ul>
+          <li><strong>Rankings within a target are meaningful</strong> — ochratoxin A > aflatoxin B1 at CYP1A2 is reliable</li>
+          <li><strong>Absolute values are approximate</strong> — don't convert −9.0 to a specific Kd</li>
+          <li><strong>Cross-target comparisons require caution</strong> — different binding sites have different score distributions</li>
+        </ul>
+      </div>
+
+      <div class="limitation-card">
+        <h3>⚠️ Rigid Receptor Assumption</h3>
+        <p>Docking treats proteins as rigid bodies, ignoring induced-fit effects. This may underestimate binding for:</p>
+        <ul>
+          <li>Flexible binding sites (e.g., nuclear receptors)</li>
+          <li>Allosteric modulators</li>
+          <li>Large conformational changes</li>
+        </ul>
+      </div>
+
+      <div class="limitation-card">
+        <h3>⚠️ Applicability Domain</h3>
+        <p>Some compounds fall outside Vina's well-validated chemical space:</p>
+        <ul>
+          <li><strong>Fumonisin B1 (MW 721)</strong> — exceeds optimal MW range</li>
+          <li><strong>PFOA</strong> — perfluorinated carbons less validated</li>
+          <li><strong>T3</strong> — iodine parameterization limited</li>
+        </ul>
+      </div>
+
+      <div class="limitation-card">
+        <h3>⚠️ Not Toxicity Prediction</h3>
+        <p>Binding ≠ toxicity. Strong docking scores indicate potential interaction, not:</p>
+        <ul>
+          <li>Whether the interaction is agonistic or antagonistic</li>
+          <li>Dose-response relationships</li>
+          <li>ADME/bioavailability in vivo</li>
+          <li>Actual adverse outcomes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="anomalies-section">
+      <h3>Explained Anomalies</h3>
+      <div class="anomaly">
+        <h4>T3 underperformance at TRβ</h4>
+        <p>Triiodothyronine scored −7.05 despite experimental Kd of 0.06 nM. This is a known Vina limitation: iodine parameters are less validated than common organic atoms. The experimental data (not the docking score) should be trusted here.</p>
+      </div>
+      <div class="anomaly">
+        <h4>Zearalenone > Letrozole at Aromatase</h4>
+        <p>Zearalenone (−9.02) outscored letrozole (−8.15) despite letrozole's clinical potency. This may reflect a genuine high affinity for the aromatase binding site, or a scoring artifact for macrocyclic lactones. Experimental validation would resolve this.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experimental Validation Section -->
+  <section class="experimental-section">
+    <h2>Recommended Experimental Validation</h2>
+    <p class="section-intro">Computational predictions require wet-lab confirmation. Priority assays for key findings:</p>
+    
+    <div class="assays-grid">
+      <div class="assay-card">
+        <h3>ER-CALUX / AR-CALUX</h3>
+        <p>Reporter gene assays for estrogenic/androgenic activity</p>
+        <span class="priority high">High Priority</span>
+        <ul>
+          <li>PFOA multi-receptor profile</li>
+          <li>Genistein AR binding</li>
+          <li>Zearalenone ER potency</li>
+        </ul>
+      </div>
+      <div class="assay-card">
+        <h3>Microsomal CYP Inhibition</h3>
+        <p>Fluorometric assay for CYP1A2 inhibition</p>
+        <span class="priority medium">Medium Priority</span>
+        <ul>
+          <li>Ochratoxin A / Aflatoxin B1</li>
+          <li>Fumonisin B1 (if MW concern)</li>
+        </ul>
+      </div>
+      <div class="assay-card">
+        <h3>Thyroid Reporter Assay</h3>
+        <p>T3-responsive element reporter for TRβ activity</p>
+        <span class="priority high">High Priority</span>
+        <ul>
+          <li>PFOA thyroid disruption</li>
+          <li>Genistein TRβ binding</li>
+        </ul>
+      </div>
+      <div class="assay-card">
+        <h3>Ellman's AChE Assay</h3>
+        <p>Colorimetric cholinesterase inhibition</p>
+        <span class="priority low">Low Priority</span>
+        <ul>
+          <li>Chlorpyrifos (already known)</li>
+          <li>Atrazine (weak binding)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Section -->
+  <section class="code-section">
+    <h2>Reproducibility</h2>
+    <p>All experiments are reproducible via CLI commands:</p>
+    
+    <div class="code-block">
+      <div class="code-header">
+        <span>Complete Docking Workflow</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code># 1. Register compound
+agritox register compound "bisphenol_A" \
+  --smiles "CC(C)(c1ccc(O)cc1)c2ccc(O)cc2" \
+  --class industrial
+
+# 2. Prepare ligand (enumerate tautomers, set pH)
+agritox prepare ligand bisphenol_A --ph 7.4
+
+# 3. Prepare target (downloads PDB, detects binding site)
+agritox prepare target human_estrogen_receptor \
+  --pdb-id 1ERE --chain A
+
+# 4. Run docking with consensus scoring
+agritox dock bisphenol_A human_estrogen_receptor \
+  --exhaustiveness 32 --runs 3
+
+# 5. Generate analysis report
+agritox analyze bisphenol_A_vs_human_estrogen_receptor \
+  --interactions --admet</code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span>Batch Processing</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code># Dock all compounds against all targets
+for compound in $(agritox list compounds --names-only); do
+  for target in $(agritox list targets --names-only); do
+    agritox dock $compound $target --runs 3
+  done
+done
+
+# Export results matrix
+agritox export matrix --format csv > results.csv</code></pre>
+    </div>
+  </section>
+
+  <!-- References -->
+  <section class="references-section">
+    <h2>Key References</h2>
+    <ol class="references-list">
+      <li>
+        <strong>Kuiper GG et al. (1998)</strong>
+        Interaction of estrogenic chemicals and phytoestrogens with estrogen receptor beta.
+        <em>Endocrinology</em> 139(10):4252-63.
+      </li>
+      <li>
+        <strong>Matsushima A et al. (2010)</strong>
+        Bisphenol AF is a full agonist for the estrogen receptor ERα but a highly specific antagonist for ERβ.
+        <em>Environ Health Perspect</em> 118(9):1267-72.
+      </li>
+      <li>
+        <strong>Ren XM et al. (2015)</strong>
+        Binding interactions of perfluoroalkyl substances with thyroid hormone transport proteins.
+        <em>Toxicology</em> 366-367:32-42.
+      </li>
+      <li>
+        <strong>Melzer D et al. (2010)</strong>
+        Association between serum PFOA and thyroid disease in the U.S. NHANES.
+        <em>Environ Health Perspect</em> 118(5):686-92.
+      </li>
+      <li>
+        <strong>Frizzell C et al. (2011)</strong>
+        Endocrine disrupting effects of zearalenone at the level of nuclear receptor binding.
+        <em>Toxicol Lett</em> 206(2):210-7.
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>AgriTox — Computational toxicology research. Not for regulatory use.</p>
+  </div>
+</footer>
+
+<script>
+function copyCode(btn) {
+  const code = btn.closest('.code-block').querySelector('code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+</script>
+
+</body>
+</html>

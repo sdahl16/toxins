@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriTox — What's Really In Your Food?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Agri<span>Tox</span></a>
+  <div class="nav-links">
+    <a href="explore.html">Explore Chemicals</a>
+    <a href="findings.html">Key Findings</a>
+    <a href="methods.html">How It Works</a>
+    <a href="https://github.com" target="_blank">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Computational Toxicology Research</p>
+    <h1 class="hero-title">What's really<br><em>in your food?</em></h1>
+    <p class="hero-subtitle">
+      Pesticides, mycotoxins, and industrial chemicals end up in our food supply. 
+      This project uses molecular docking to predict how these contaminants 
+      interact with human hormone receptors and enzymes.
+    </p>
+    <div class="hero-cta">
+      <a href="explore.html" class="btn btn-primary">Explore the Data</a>
+      <a href="methods.html" class="btn btn-secondary">See the Science</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="molecule-grid">
+      <div class="molecule-card" data-compound="bpa">
+        <span class="molecule-name">BPA</span>
+        <span class="molecule-score">−8.44</span>
+        <span class="molecule-target">Estrogen Receptor</span>
+      </div>
+      <div class="molecule-card" data-compound="pfoa">
+        <span class="molecule-name">PFOA</span>
+        <span class="molecule-score">−8.97</span>
+        <span class="molecule-target">Thyroid Receptor</span>
+      </div>
+      <div class="molecule-card highlight" data-compound="zearalenone">
+        <span class="molecule-name">Zearalenone</span>
+        <span class="molecule-score">−9.06</span>
+        <span class="molecule-target">Estrogen Receptor</span>
+      </div>
+      <div class="molecule-card" data-compound="ochratoxin">
+        <span class="molecule-name">Ochratoxin A</span>
+        <span class="molecule-score">−9.85</span>
+        <span class="molecule-target">CYP1A2</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="findings-preview">
+  <h2 class="section-title">Key Discoveries</h2>
+  <div class="findings-grid">
+    <article class="finding-card">
+      <div class="finding-icon">🧬</div>
+      <h3>PFOA Binds Multiple Receptors</h3>
+      <p>The "forever chemical" shows strong binding across estrogen, androgen, and thyroid receptors — suggesting broad endocrine disruption potential.</p>
+      <div class="finding-data">
+        <span class="data-point"><strong>−9.26</strong> AR</span>
+        <span class="data-point"><strong>−8.97</strong> TRβ</span>
+        <span class="data-point"><strong>−8.78</strong> ERα</span>
+      </div>
+    </article>
+    
+    <article class="finding-card">
+      <div class="finding-icon">🌾</div>
+      <h3>Mycotoxins Target Liver Enzymes</h3>
+      <p>Grain mold toxins like ochratoxin A and aflatoxin B1 show their strongest binding to CYP1A2, consistent with known hepatotoxicity.</p>
+      <div class="finding-data">
+        <span class="data-point"><strong>−9.85</strong> Ochratoxin</span>
+        <span class="data-point"><strong>−9.02</strong> Aflatoxin</span>
+      </div>
+    </article>
+    
+    <article class="finding-card">
+      <div class="finding-icon">🧪</div>
+      <h3>Glyphosate: Minimal Direct Binding</h3>
+      <p>Despite controversy, glyphosate shows very weak binding across all tested receptors — suggesting toxicity occurs through indirect mechanisms.</p>
+      <div class="finding-data">
+        <span class="data-point"><strong>−4.89</strong> AChE</span>
+        <span class="data-point"><strong>−4.97</strong> TRβ</span>
+      </div>
+    </article>
+  </div>
+  <a href="findings.html" class="section-link">See all findings →</a>
+</section>
+
+<section class="matrix-preview">
+  <h2 class="section-title">The Docking Matrix</h2>
+  <p class="section-desc">46 compound–target experiments. Darker red = stronger predicted binding.</p>
+  <div class="matrix-container">
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>ERα</th>
+          <th>AR</th>
+          <th>Arom</th>
+          <th>CYP1A2</th>
+          <th>AChE</th>
+          <th>TRβ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="compound-name">Estradiol <span class="tag ref">REF</span></td>
+          <td class="score strong">−10.9</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+        </tr>
+        <tr>
+          <td class="compound-name">Zearalenone <span class="tag myco">MYCO</span></td>
+          <td class="score strong">−9.1</td>
+          <td class="score weak">−5.1</td>
+          <td class="score strong">−9.0</td>
+          <td class="score strong">−8.4</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+        </tr>
+        <tr>
+          <td class="compound-name">Bisphenol A <span class="tag ind">IND</span></td>
+          <td class="score strong">−8.4</td>
+          <td class="score strong">−8.2</td>
+          <td class="score mod">−7.1</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score strong">−8.4</td>
+        </tr>
+        <tr>
+          <td class="compound-name">PFOA <span class="tag ind">IND</span></td>
+          <td class="score strong">−8.8</td>
+          <td class="score strong">−9.3</td>
+          <td class="score mod">−7.7</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score strong">−9.0</td>
+        </tr>
+        <tr>
+          <td class="compound-name">Glyphosate <span class="tag herb">HERB</span></td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score vweak">−4.9</td>
+          <td class="score vweak">−5.0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <a href="explore.html" class="section-link">View full matrix →</a>
+</section>
+
+<section class="about-section">
+  <div class="about-content">
+    <h2>About This Project</h2>
+    <p>
+      AgriTox is a computational toxicology pipeline built to systematically screen 
+      agricultural contaminants for potential endocrine disruption. Using AutoDock Vina 
+      for molecular docking, validated against reference compounds with known binding affinities, 
+      this project demonstrates how computational methods can prioritize chemicals of concern.
+    </p>
+    <p>
+      <strong>This is a portfolio project</strong> by a biochemistry student — not regulatory guidance. 
+      All predictions require experimental validation before real-world application.
+    </p>
+  </div>
+  <div class="about-stats">
+    <div class="stat">
+      <span class="stat-num">14</span>
+      <span class="stat-label">Contaminants Screened</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Human Targets</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">46</span>
+      <span class="stat-label">Docking Experiments</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5</span>
+      <span class="stat-label">Reference Controls</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <span class="footer-logo">AgriTox</span>
+      <p>Computational toxicology for food safety research.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="explore.html">All Chemicals</a>
+        <a href="findings.html">Key Findings</a>
+        <a href="methods.html">Methodology</a>
+      </div>
+      <div class="footer-col">
+        <h4>Technical</h4>
+        <a href="methods.html#validation">Validation</a>
+        <a href="methods.html#limitations">Limitations</a>
+        <a href="https://github.com" target="_blank">Source Code</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Built with RDKit, AutoDock Vina, and Claude. Not for regulatory use.</p>
+  </div>
+</footer>
+
+</body>
+</html>

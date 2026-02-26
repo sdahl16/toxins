@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriTox — What's Really In Your Food?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   AgriTox — Global Styles
+   Aesthetic: Scientific precision meets editorial clarity.
+   Palette: Warm slate, copper accents, clinical data colors.
+   ================================================================ */
+
+/* --- CSS Variables --- */
+:root {
+  /* Background tiers */
+  --bg-deep: #0f1114;
+  --bg-base: #151820;
+  --bg-raised: #1c2029;
+  --bg-surface: #232833;
+  --bg-surface-hover: #2a303d;
+  --bg-overlay: #2f3644;
+
+  /* Text */
+  --text-primary: #e8e6e1;
+  --text-secondary: #9ea3ae;
+  --text-tertiary: #6b7280;
+  --text-muted: #4b5261;
+
+  /* Accent — warm copper/amber */
+  --accent: #d4915e;
+  --accent-bright: #e8a76e;
+  --accent-dim: #a06b3f;
+  --accent-glow: rgba(212, 145, 94, 0.12);
+
+  /* Semantic data colors */
+  --score-strong: #e05c4e;
+  --score-mod: #d4915e;
+  --score-weak: #7a8595;
+  --score-vweak: #4b5261;
+  --score-na: #2a303d;
+
+  /* Category colors */
+  --cat-ref: #6ea8d4;
+  --cat-myco: #c66ebd;
+  --cat-ind: #d4915e;
+  --cat-herb: #6ec78a;
+  --cat-pest: #e05c4e;
+  --cat-fung: #b8a44e;
+
+  /* Status */
+  --status-pass: #6ec78a;
+  --status-warn: #d4c15e;
+  --status-fail: #e05c4e;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Layout */
+  --max-width: 1200px;
+  --nav-height: 64px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* Subtle grain texture on body */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out);
+}
+
+a:hover {
+  color: var(--accent-bright);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+h3 { font-size: 1.15rem; font-family: var(--font-body); font-weight: 600; }
+
+code, pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+::selection {
+  background: rgba(212, 145, 94, 0.3);
+  color: var(--text-primary);
+}
+
+
+/* ================================================================
+   Navigation
+   ================================================================ */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding: 0 var(--space-xl);
+  background: rgba(15, 17, 20, 0.85);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-logo {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav-logo span {
+  color: var(--accent);
+}
+
+.nav-logo:hover {
+  color: var(--text-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: var(--space-xs) 0;
+  position: relative;
+  transition: color 0.2s var(--ease-out);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s var(--ease-out);
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-links a.active {
+  color: var(--accent);
+}
+
+
+/* ================================================================
+   Page Header (shared across subpages)
+   ================================================================ */
+
+.page-header {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-xl) var(--space-xl);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.page-header h1 {
+  margin-bottom: var(--space-md);
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+
+/* ================================================================
+   Hero Section (index.html)
+   ================================================================ */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-xl);
+  min-height: calc(100vh - var(--nav-height));
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  animation: fadeSlideUp 0.6s var(--ease-out) 0.1s forwards;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.08;
+  margin-bottom: var(--space-lg);
+  opacity: 0;
+  animation: fadeSlideUp 0.6s var(--ease-out) 0.2s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: var(--space-xl);
+  opacity: 0;
+  animation: fadeSlideUp 0.6s var(--ease-out) 0.35s forwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: var(--space-md);
+  opacity: 0;
+  animation: fadeSlideUp 0.6s var(--ease-out) 0.5s forwards;
+}
+
+/* Hero visual — floating molecule cards */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  animation: fadeIn 0.8s var(--ease-out) 0.4s forwards;
+}
+
+.molecule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  max-width: 380px;
+}
+
+.molecule-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: all 0.3s var(--ease-out);
+  cursor: default;
+}
+
+.molecule-card:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+  background: var(--bg-surface);
+}
+
+.molecule-card.highlight {
+  border-color: var(--accent-dim);
+  background: linear-gradient(135deg, var(--bg-raised), rgba(212, 145, 94, 0.06));
+}
+
+.molecule-name {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.molecule-score {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--score-strong);
+  line-height: 1;
+}
+
+.molecule-target {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+
+/* ================================================================
+   Buttons
+   ================================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-deep);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  color: var(--bg-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(212, 145, 94, 0.25);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-medium);
+}
+
+.btn-secondary:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--bg-raised);
+}
+
+
+/* ================================================================
+   Section Titles & Links
+   ================================================================ */
+
+.section-title {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+  font-size: 0.95rem;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-top: var(--space-lg);
+  text-decoration: none;
+  transition: all 0.2s var(--ease-out);
+}
+
+.section-link:hover {
+  color: var(--accent-bright);
+  letter-spacing: 0.02em;
+}
+
+
+/* ================================================================
+   Findings Preview (index.html)
+   ================================================================ */
+
+.findings-preview {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-xl);
+}
+
+.findings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.finding-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: var(--space-xl);
+  transition: all 0.3s var(--ease-out);
+}
+
+.finding-card:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+}
+
+.finding-icon {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.finding-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: var(--space-sm);
+}
+
+.finding-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.finding-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.data-point {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.data-point strong {
+  color: var(--score-strong);
+  margin-right: 0.25em;
+}
+
+
+/* ================================================================
+   Docking Matrix (index.html)
+   ================================================================ */
+
+.matrix-preview {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-xl) var(--space-3xl);
+}
+
+.matrix-container {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-raised);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.matrix-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  padding: var(--space-md) var(--space-md);
+  text-align: center;
+  border-bottom: 1px solid var(--border-medium);
+  position: sticky;
+  top: 0;
+  background: var(--bg-raised);
+}
+
+.matrix-table thead th:first-child {
+  text-align: left;
+  min-width: 180px;
+}
+
+.matrix-table tbody td {
+  padding: var(--space-md);
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background 0.15s ease;
+}
+
+.matrix-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.matrix-table tbody td:first-child {
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.matrix-table tbody td.compound-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* Score color coding — used across multiple pages */
+.score.strong { color: var(--score-strong); background: rgba(224, 92, 78, 0.08); }
+.score.mod { color: var(--score-mod); background: rgba(212, 145, 94, 0.08); }
+.score.weak { color: var(--score-weak); }
+.score.vweak { color: var(--score-vweak); }
+.score.na { color: var(--text-muted); }
+
+/* Category tags in matrix */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.1em 0.45em;
+  border-radius: 3px;
+  margin-left: 0.5em;
+  vertical-align: middle;
+}
+
+.tag.ref { color: var(--cat-ref); background: rgba(110, 168, 212, 0.12); }
+.tag.myco { color: var(--cat-myco); background: rgba(198, 110, 189, 0.12); }
+.tag.ind { color: var(--cat-ind); background: rgba(212, 145, 94, 0.12); }
+.tag.herb { color: var(--cat-herb); background: rgba(110, 199, 138, 0.12); }
+
+
+/* ================================================================
+   About Section (index.html)
+   ================================================================ */
+
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-xl);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about-content h2 {
+  margin-bottom: var(--space-lg);
+}
+
+.about-content p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.stat {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+
+/* ================================================================
+   Footer
+   ================================================================ */
+
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: var(--space-2xl);
+  background: var(--bg-deep);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-logo {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+.footer-brand p {
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--space-2xl);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-xs);
+}
+
+.footer-col a {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.footer-col a:hover {
+  color: var(--text-primary);
+}
+
+.footer-bottom {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-bottom p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+
+/* ================================================================
+   Animations
+   ================================================================ */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: var(--space-2xl) var(--space-lg);
+    min-height: auto;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .findings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    padding: 0 var(--space-lg);
+  }
+
+  .nav-links {
+    gap: var(--space-md);
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-links a:last-child {
+    display: none;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .matrix-table {
+    font-size: 0.75rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="nav-logo">Agri<span>Tox</span></a>
+  <div class="nav-links">
+    <a href="#">Explore Chemicals</a>
+    <a href="#">Key Findings</a>
+    <a href="#">How It Works</a>
+    <a href="#">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Computational Toxicology Research</p>
+    <h1 class="hero-title">What's really<br><em>in your food?</em></h1>
+    <p class="hero-subtitle">
+      Pesticides, mycotoxins, and industrial chemicals end up in our food supply. 
+      This project uses molecular docking to predict how these contaminants 
+      interact with human hormone receptors and enzymes.
+    </p>
+    <div class="hero-cta">
+      <a href="#" class="btn btn-primary">Explore the Data</a>
+      <a href="#" class="btn btn-secondary">See the Science</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="molecule-grid">
+      <div class="molecule-card" data-compound="bpa">
+        <span class="molecule-name">BPA</span>
+        <span class="molecule-score">−8.44</span>
+        <span class="molecule-target">Estrogen Receptor</span>
+      </div>
+      <div class="molecule-card" data-compound="pfoa">
+        <span class="molecule-name">PFOA</span>
+        <span class="molecule-score">−8.97</span>
+        <span class="molecule-target">Thyroid Receptor</span>
+      </div>
+      <div class="molecule-card highlight" data-compound="zearalenone">
+        <span class="molecule-name">Zearalenone</span>
+        <span class="molecule-score">−9.06</span>
+        <span class="molecule-target">Estrogen Receptor</span>
+      </div>
+      <div class="molecule-card" data-compound="ochratoxin">
+        <span class="molecule-name">Ochratoxin A</span>
+        <span class="molecule-score">−9.85</span>
+        <span class="molecule-target">CYP1A2</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="findings-preview">
+  <h2 class="section-title">Key Discoveries</h2>
+  <div class="findings-grid">
+    <article class="finding-card">
+      <div class="finding-icon">🧬</div>
+      <h3>PFOA Binds Multiple Receptors</h3>
+      <p>The "forever chemical" shows strong binding across estrogen, androgen, and thyroid receptors — suggesting broad endocrine disruption potential.</p>
+      <div class="finding-data">
+        <span class="data-point"><strong>−9.26</strong> AR</span>
+        <span class="data-point"><strong>−8.97</strong> TRβ</span>
+        <span class="data-point"><strong>−8.78</strong> ERα</span>
+      </div>
+    </article>
+    
+    <article class="finding-card">
+      <div class="finding-icon">🌾</div>
+      <h3>Mycotoxins Target Liver Enzymes</h3>
+      <p>Grain mold toxins like ochratoxin A and aflatoxin B1 show their strongest binding to CYP1A2, consistent with known hepatotoxicity.</p>
+      <div class="finding-data">
+        <span class="data-point"><strong>−9.85</strong> Ochratoxin</span>
+        <span class="data-point"><strong>−9.02</strong> Aflatoxin</span>
+      </div>
+    </article>
+    
+    <article class="finding-card">
+      <div class="finding-icon">🧪</div>
+      <h3>Glyphosate: Minimal Direct Binding</h3>
+      <p>Despite controversy, glyphosate shows very weak binding across all tested receptors — suggesting toxicity occurs through indirect mechanisms.</p>
+      <div class="finding-data">
+        <span class="data-point"><strong>−4.89</strong> AChE</span>
+        <span class="data-point"><strong>−4.97</strong> TRβ</span>
+      </div>
+    </article>
+  </div>
+  <a href="#" class="section-link">See all findings →</a>
+</section>
+
+<section class="matrix-preview">
+  <h2 class="section-title">The Docking Matrix</h2>
+  <p class="section-desc">46 compound–target experiments. Darker red = stronger predicted binding.</p>
+  <div class="matrix-container">
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>ERα</th>
+          <th>AR</th>
+          <th>Arom</th>
+          <th>CYP1A2</th>
+          <th>AChE</th>
+          <th>TRβ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="compound-name">Estradiol <span class="tag ref">REF</span></td>
+          <td class="score strong">−10.9</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+        </tr>
+        <tr>
+          <td class="compound-name">Zearalenone <span class="tag myco">MYCO</span></td>
+          <td class="score strong">−9.1</td>
+          <td class="score weak">−5.1</td>
+          <td class="score strong">−9.0</td>
+          <td class="score strong">−8.4</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+        </tr>
+        <tr>
+          <td class="compound-name">Bisphenol A <span class="tag ind">IND</span></td>
+          <td class="score strong">−8.4</td>
+          <td class="score strong">−8.2</td>
+          <td class="score mod">−7.1</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score strong">−8.4</td>
+        </tr>
+        <tr>
+          <td class="compound-name">PFOA <span class="tag ind">IND</span></td>
+          <td class="score strong">−8.8</td>
+          <td class="score strong">−9.3</td>
+          <td class="score mod">−7.7</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score strong">−9.0</td>
+        </tr>
+        <tr>
+          <td class="compound-name">Glyphosate <span class="tag herb">HERB</span></td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score na">—</td>
+          <td class="score vweak">−4.9</td>
+          <td class="score vweak">−5.0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <a href="#" class="section-link">View full matrix →</a>
+</section>
+
+<section class="about-section">
+  <div class="about-content">
+    <h2>About This Project</h2>
+    <p>
+      AgriTox is a computational toxicology pipeline built to systematically screen 
+      agricultural contaminants for potential endocrine disruption. Using AutoDock Vina 
+      for molecular docking, validated against reference compounds with known binding affinities, 
+      this project demonstrates how computational methods can prioritize chemicals of concern.
+    </p>
+    <p>
+      <strong>This is a portfolio project</strong> by a biochemistry student — not regulatory guidance. 
+      All predictions require experimental validation before real-world application.
+    </p>
+  </div>
+  <div class="about-stats">
+    <div class="stat">
+      <span class="stat-num">14</span>
+      <span class="stat-label">Contaminants Screened</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">6</span>
+      <span class="stat-label">Human Targets</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">46</span>
+      <span class="stat-label">Docking Experiments</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5</span>
+      <span class="stat-label">Reference Controls</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <span class="footer-logo">AgriTox</span>
+      <p>Computational toxicology for food safety research.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#">All Chemicals</a>
+        <a href="#">Key Findings</a>
+        <a href="#">Methodology</a>
+      </div>
+      <div class="footer-col">
+        <h4>Technical</h4>
+        <a href="#">Validation</a>
+        <a href="#">Limitations</a>
+        <a href="#">Source Code</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Built with RDKit, AutoDock Vina, and Claude. Not for regulatory use.</p>
+  </div>
+</footer>
+
+</body>
+</html>

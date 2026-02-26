@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key Findings — AgriTox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/findings.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Agri<span>Tox</span></a>
+  <div class="nav-links">
+    <a href="explore.html">Explore Chemicals</a>
+    <a href="findings.html" class="active">Key Findings</a>
+    <a href="methods.html">How It Works</a>
+  </div>
+</nav>
+
+<main class="findings-page">
+  <header class="page-header">
+    <h1>Key Findings</h1>
+    <p>What the docking data reveals about agricultural contaminants</p>
+  </header>
+
+  <section class="summary-section">
+    <div class="summary-card">
+      <h2>The Big Picture</h2>
+      <p>Agricultural contaminants bind to human hormone receptors with <strong>significantly lower affinity</strong> than native hormones. The concern is the <strong>multi-receptor binding profiles</strong> of chemicals like PFOA and BPA.</p>
+    </div>
+  </section>
+
+  <section class="finding-section">
+    <span class="finding-num">01</span>
+    <h2>PFOA is a Pan-Endocrine Disruptor</h2>
+    <p>The "forever chemical" shows strong binding across all tested endocrine receptors: AR (-9.26), TRβ (-8.97), ERα (-8.78). This aligns with epidemiological studies linking PFOA to thyroid disease and metabolic disruption.</p>
+    <div class="scores-row">
+      <div class="score-badge"><span>AR</span><strong>-9.26</strong></div>
+      <div class="score-badge"><span>TRβ</span><strong>-8.97</strong></div>
+      <div class="score-badge"><span>ERα</span><strong>-8.78</strong></div>
+    </div>
+  </section>
+
+  <section class="finding-section">
+    <span class="finding-num">02</span>
+    <h2>Mycotoxins Target Liver Enzymes</h2>
+    <p>The top three CYP1A2 binders are all mycotoxins: ochratoxin A (-9.85), aflatoxin B1 (-9.02), fumonisin B1 (-8.95). CYP1A2 metabolizes these toxins, explaining their hepatotoxicity.</p>
+    <div class="scores-row">
+      <div class="score-badge"><span>OTA</span><strong>-9.85</strong></div>
+      <div class="score-badge"><span>AFB1</span><strong>-9.02</strong></div>
+      <div class="score-badge"><span>FB1</span><strong>-8.95</strong></div>
+    </div>
+  </section>
+
+  <section class="finding-section">
+    <span class="finding-num">03</span>
+    <h2>Genistein Shows Unexpected AR Affinity</h2>
+    <p>The soy isoflavone's strongest binding is to the androgen receptor (-9.67), not the estrogen receptor (-8.15). This suggests androgenic effects beyond its known estrogenic activity.</p>
+    <div class="scores-row">
+      <div class="score-badge highlight"><span>AR</span><strong>-9.67</strong></div>
+      <div class="score-badge"><span>TRβ</span><strong>-9.34</strong></div>
+      <div class="score-badge"><span>ERα</span><strong>-8.15</strong></div>
+    </div>
+  </section>
+
+  <section class="finding-section">
+    <span class="finding-num">04</span>
+    <h2>Glyphosate: Minimal Direct Binding</h2>
+    <p>Despite controversy, glyphosate shows very weak binding across all targets (scores > -5.0). If adverse effects occur, they're through mechanisms other than direct receptor binding.</p>
+    <div class="scores-row">
+      <div class="score-badge dim"><span>TRβ</span><strong>-4.97</strong></div>
+      <div class="score-badge dim"><span>AChE</span><strong>-4.89</strong></div>
+    </div>
+  </section>
+
+  <section class="finding-section">
+    <span class="finding-num">05</span>
+    <h2>BPA's Multi-Target Profile</h2>
+    <p>BPA binds ERα, AR, and TRβ with nearly identical affinity (-8.2 to -8.4). This uniform multi-receptor profile explains the diverse outcomes associated with BPA exposure.</p>
+    <div class="scores-row">
+      <div class="score-badge"><span>ERα</span><strong>-8.44</strong></div>
+      <div class="score-badge"><span>TRβ</span><strong>-8.42</strong></div>
+      <div class="score-badge"><span>AR</span><strong>-8.25</strong></div>
+    </div>
+  </section>
+
+  <section class="context-section">
+    <h2>Important Context</h2>
+    <div class="context-grid">
+      <div class="context-card">
+        <h3>Binding ≠ Toxicity</h3>
+        <p>Strong docking indicates potential interaction, not harm. Toxicity depends on dose, duration, and whether binding causes activation or inhibition.</p>
+      </div>
+      <div class="context-card">
+        <h3>Dose Matters</h3>
+        <p>Dietary exposure is typically orders of magnitude lower than experimental doses. These findings identify hazards, not risks at real-world levels.</p>
+      </div>
+      <div class="context-card">
+        <h3>Predictions Need Validation</h3>
+        <p>All findings are computational predictions. Docking scores correlate with experimental binding at R² ≈ 0.5 — useful for prioritization, not definitive proof.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>AgriTox — Computational toxicology research. Not for regulatory use.</p>
+  </div>
+</footer>
+
+</body>
+</html>

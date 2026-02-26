@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Chemicals — AgriTox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/explore.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Agri<span>Tox</span></a>
+  <div class="nav-links">
+    <a href="explore.html" class="active">Explore Chemicals</a>
+    <a href="findings.html">Key Findings</a>
+    <a href="methods.html">How It Works</a>
+    <a href="https://github.com" target="_blank">GitHub ↗</a>
+  </div>
+</nav>
+
+<main class="explore-page">
+  <header class="page-header">
+    <h1>Explore Chemicals</h1>
+    <p>Click any compound to see detailed binding data, ADMET predictions, and 3D binding poses.</p>
+  </header>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="mycotoxin">Mycotoxins</button>
+    <button class="filter-btn" data-filter="industrial">Industrial</button>
+    <button class="filter-btn" data-filter="herbicide">Herbicides</button>
+    <button class="filter-btn" data-filter="pesticide">Pesticides</button>
+    <button class="filter-btn" data-filter="reference">Reference</button>
+  </div>
+
+  <div class="compounds-grid">
+    
+    <!-- Reference Compounds -->
+    <article class="compound-card" data-class="reference" data-compound="estradiol">
+      <div class="card-header">
+        <span class="compound-class ref">Reference</span>
+        <span class="compound-mw">MW 272</span>
+      </div>
+      <h2 class="compound-name">Estradiol</h2>
+      <p class="compound-desc">Native estrogen hormone. Positive control for ERα binding validation.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">ERα</span>
+          <span class="score strong">−10.88</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">🔬 Validation Control</span>
+      </div>
+    </article>
+
+    <!-- Mycotoxins -->
+    <article class="compound-card" data-class="mycotoxin" data-compound="zearalenone">
+      <div class="card-header">
+        <span class="compound-class myco">Mycotoxin</span>
+        <span class="compound-mw">MW 318</span>
+      </div>
+      <h2 class="compound-name">Zearalenone</h2>
+      <p class="compound-desc">Grain mold toxin with potent estrogenic activity. Found in corn, wheat, and barley.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">ERα</span>
+          <span class="score strong">−9.06</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">Aromatase</span>
+          <span class="score strong">−9.02</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">AR</span>
+          <span class="score weak">−5.10</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">⚠️ Endocrine Disruptor</span>
+      </div>
+    </article>
+
+    <article class="compound-card" data-class="mycotoxin" data-compound="aflatoxin_b1">
+      <div class="card-header">
+        <span class="compound-class myco">Mycotoxin</span>
+        <span class="compound-mw">MW 312</span>
+      </div>
+      <h2 class="compound-name">Aflatoxin B1</h2>
+      <p class="compound-desc">Potent hepatocarcinogen from Aspergillus mold. Common in peanuts and corn.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">CYP1A2</span>
+          <span class="score strong">−9.02</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">ERα</span>
+          <span class="score strong">−8.48</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">☠️ Carcinogen (Group 1)</span>
+      </div>
+    </article>
+
+    <article class="compound-card" data-class="mycotoxin" data-compound="ochratoxin_a">
+      <div class="card-header">
+        <span class="compound-class myco">Mycotoxin</span>
+        <span class="compound-mw">MW 403</span>
+      </div>
+      <h2 class="compound-name">Ochratoxin A</h2>
+      <p class="compound-desc">Nephrotoxic mycotoxin found in coffee, wine, and dried fruits.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">CYP1A2</span>
+          <span class="score strong">−9.85</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">⚠️ Nephrotoxin</span>
+      </div>
+    </article>
+
+    <!-- Industrial Chemicals -->
+    <article class="compound-card" data-class="industrial" data-compound="bisphenol_a">
+      <div class="card-header">
+        <span class="compound-class ind">Industrial</span>
+        <span class="compound-mw">MW 228</span>
+      </div>
+      <h2 class="compound-name">Bisphenol A</h2>
+      <p class="compound-desc">Plasticizer found in food containers, receipts, and water bottles. One of the most studied endocrine disruptors.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">ERα</span>
+          <span class="score strong">−8.44</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">TRβ</span>
+          <span class="score strong">−8.42</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">AR</span>
+          <span class="score strong">−8.25</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">⚠️ Multi-Target Disruptor</span>
+      </div>
+    </article>
+
+    <article class="compound-card highlight" data-class="industrial" data-compound="pfoa">
+      <div class="card-header">
+        <span class="compound-class ind">Industrial</span>
+        <span class="compound-mw">MW 414</span>
+      </div>
+      <h2 class="compound-name">PFOA</h2>
+      <p class="compound-desc">"Forever chemical" used in nonstick coatings. Persists in environment and body for years.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">AR</span>
+          <span class="score strong">−9.26</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">TRβ</span>
+          <span class="score strong">−8.97</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">ERα</span>
+          <span class="score strong">−8.78</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">🔴 Pan-Endocrine Disruptor</span>
+      </div>
+    </article>
+
+    <article class="compound-card" data-class="industrial" data-compound="genistein">
+      <div class="card-header">
+        <span class="compound-class ind">Phytoestrogen</span>
+        <span class="compound-mw">MW 270</span>
+      </div>
+      <h2 class="compound-name">Genistein</h2>
+      <p class="compound-desc">Soy isoflavone with estrogenic activity. Found in tofu, edamame, and soy milk.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">AR</span>
+          <span class="score strong">−9.67</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">TRβ</span>
+          <span class="score strong">−9.34</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">ERα</span>
+          <span class="score strong">−8.15</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">🌱 Natural Phytoestrogen</span>
+      </div>
+    </article>
+
+    <article class="compound-card" data-class="industrial" data-compound="diethylstilbestrol">
+      <div class="card-header">
+        <span class="compound-class ind">Pharmaceutical</span>
+        <span class="compound-mw">MW 268</span>
+      </div>
+      <h2 class="compound-name">Diethylstilbestrol</h2>
+      <p class="compound-desc">Synthetic estrogen, historically used in pregnancy. Now banned due to cancer risk.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">TRβ</span>
+          <span class="score strong">−9.10</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">AR</span>
+          <span class="score strong">−8.91</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">ERα</span>
+          <span class="score mod">−7.60</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">☠️ Known Carcinogen</span>
+      </div>
+    </article>
+
+    <!-- Herbicides -->
+    <article class="compound-card" data-class="herbicide" data-compound="atrazine">
+      <div class="card-header">
+        <span class="compound-class herb">Herbicide</span>
+        <span class="compound-mw">MW 216</span>
+      </div>
+      <h2 class="compound-name">Atrazine</h2>
+      <p class="compound-desc">Widely used corn herbicide. Detected in groundwater across agricultural regions.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">AChE</span>
+          <span class="score weak">−6.92</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">TRβ</span>
+          <span class="score weak">−6.63</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">ERα</span>
+          <span class="score weak">−6.43</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">⚠️ Weak Multi-Target</span>
+      </div>
+    </article>
+
+    <article class="compound-card" data-class="herbicide" data-compound="glyphosate">
+      <div class="card-header">
+        <span class="compound-class herb">Herbicide</span>
+        <span class="compound-mw">MW 169</span>
+      </div>
+      <h2 class="compound-name">Glyphosate</h2>
+      <p class="compound-desc">World's most used herbicide (Roundup). Controversial safety profile.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">TRβ</span>
+          <span class="score vweak">−4.97</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">AChE</span>
+          <span class="score vweak">−4.89</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">✓ Minimal Direct Binding</span>
+      </div>
+    </article>
+
+    <!-- Pesticides -->
+    <article class="compound-card" data-class="pesticide" data-compound="chlorpyrifos">
+      <div class="card-header">
+        <span class="compound-class pest">Pesticide</span>
+        <span class="compound-mw">MW 351</span>
+      </div>
+      <h2 class="compound-name">Chlorpyrifos</h2>
+      <p class="compound-desc">Organophosphate insecticide. Neurotoxic mechanism via acetylcholinesterase inhibition.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">AChE</span>
+          <span class="score mod">−7.38</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">TRβ</span>
+          <span class="score vweak">−5.03</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">⚠️ Neurotoxin</span>
+      </div>
+    </article>
+
+    <article class="compound-card" data-class="pesticide" data-compound="vinclozolin">
+      <div class="card-header">
+        <span class="compound-class fung">Fungicide</span>
+        <span class="compound-mw">MW 286</span>
+      </div>
+      <h2 class="compound-name">Vinclozolin</h2>
+      <p class="compound-desc">Fungicide with anti-androgenic activity. Used on fruits and vegetables.</p>
+      <div class="binding-summary">
+        <div class="binding-row">
+          <span class="target">AR</span>
+          <span class="score strong">−8.37</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">ERα</span>
+          <span class="score mod">−7.86</span>
+        </div>
+        <div class="binding-row">
+          <span class="target">Aromatase</span>
+          <span class="score mod">−7.26</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="tag-health">⚠️ Anti-Androgen</span>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<!-- Compound Detail Modal -->
+<div class="modal" id="compound-modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-header">
+      <h2 id="modal-title">Compound Name</h2>
+      <span id="modal-class" class="compound-class">Class</span>
+    </div>
+    <div class="modal-body">
+      <div class="modal-grid">
+        <div class="modal-section">
+          <h3>3D Binding Pose</h3>
+          <div id="viewer-container" class="viewer-3d">
+            <p class="viewer-placeholder">Select a target to view binding pose</p>
+          </div>
+          <div class="target-selector">
+            <button class="target-btn" data-target="ERa">ERα</button>
+            <button class="target-btn" data-target="AR">AR</button>
+            <button class="target-btn" data-target="Arom">Arom</button>
+            <button class="target-btn" data-target="CYP1A2">CYP1A2</button>
+            <button class="target-btn" data-target="AChE">AChE</button>
+            <button class="target-btn" data-target="TRb">TRβ</button>
+          </div>
+        </div>
+        <div class="modal-section">
+          <h3>Binding Scores</h3>
+          <table class="scores-table" id="modal-scores">
+            <!-- Populated by JS -->
+          </table>
+          
+          <h3>What This Means</h3>
+          <p id="modal-interpretation" class="interpretation">
+            <!-- Populated by JS -->
+          </p>
+          
+          <h3>ADMET Properties</h3>
+          <div id="modal-admet" class="admet-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+<script src="js/explore.js"></script>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>AgriTox — Computational toxicology research. Not for regulatory use.</p>
+  </div>
+</footer>
+
+</body>
+</html>
